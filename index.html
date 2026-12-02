@@ -1,0 +1,367 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michaela's Academic Journey | E-Portfolio</title>
+
+  <!-- Tailwind CSS for responsive layout & utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Elegant Serif) & Quicksand (Soft Rounded Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coquette: {
+              cream: '#FFF9FB',
+              blush: '#FFEBF2',
+              petal: '#FFD6E5',
+              ribbon: '#F48FB1',
+              berry: '#C25975',
+              deep: '#7A3045',
+              gold: '#D4A373'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Quicksand"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Coquette Decorative Styles (Scalloped Lace Borders, Polaroids & Animations) -->
+  <style>
+    body {
+      background-color: #FFF9FB;
+      background-image:
+        radial-gradient(#FFD6E5 1px, transparent 1px),
+        radial-gradient(#FFEBF2 1px, #FFF9FB 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #5E2B3A;
+    }
+
+    /* Glassmorphism Coquette Card */
+    .coquette-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #FFD6E5;
+      box-shadow: 0 10px 30px -10px rgba(194, 89, 117, 0.14);
+    }
+
+    /* Delicate Lace-Inspired Dashed Inner Frame */
+    .lace-border {
+      position: relative;
+    }
+    .lace-border::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed rgba(244, 143, 177, 0.55);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Polaroid Photo Card */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 12px 12px 20px 12px;
+      border-radius: 18px;
+      border: 1px solid #FFD6E5;
+      box-shadow: 0 8px 24px rgba(194, 89, 117, 0.12);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .polaroid-frame:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 16px 32px rgba(194, 89, 117, 0.22);
+    }
+
+    /* Gentle Floating Animation for Bows */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F48FB1;
+      border-radius: 9999px;
+      border: 2px solid #FFF9FB;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-coquette-petal selection:text-coquette-deep overflow-x-hidden">
+
+  <!-- =====================================================================
+       REUSABLE SVG COQUETTE BOW SYMBOL (Used across headers and cards)
+       ===================================================================== -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="coquette-bow" viewBox="0 0 120 70">
+        <!-- Left Loop -->
+        <path d="M56 33 C36 8, 8 10, 12 33 C15 50, 38 45, 56 35 Z" fill="#FFD6E5" stroke="#C25975" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M52 33 C38 18, 20 20, 22 32 C24 41, 39 39, 52 34 Z" fill="#FFEBF2"/>
+        <!-- Right Loop -->
+        <path d="M64 33 C84 8, 112 10, 108 33 C105 50, 82 45, 64 35 Z" fill="#FFD6E5" stroke="#C25975" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M68 33 C82 18, 100 20, 98 32 C96 41, 81 39, 68 34 Z" fill="#FFEBF2"/>
+        <!-- Left Ribbon Tail -->
+        <path d="M55 37 C46 50, 32 58, 22 64 L32 65 L37 57 C45 50, 52 43, 58 38 Z" fill="#F48FB1" stroke="#C25975" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Right Ribbon Tail -->
+        <path d="M65 37 C74 50, 88 58, 98 64 L88 65 L83 57 C75 50, 68 43, 62 38 Z" fill="#F48FB1" stroke="#C25975" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Center Knot -->
+        <rect x="52" y="26" width="16" height="15" rx="6" fill="#F48FB1" stroke="#C25975" stroke-width="2.5"/>
+        <!-- Pearl Accent -->
+        <circle cx="60" cy="33.5" r="3" fill="#FFF9FB"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =====================================================================
+       NAVIGATION BAR (Sticky & Mobile Responsive)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-coquette-petal shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand / Title -->
+      <a href="#home" class="flex items-center gap-2 group">
+        <svg class="w-9 h-6 transition-transform duration-300 group-hover:scale-110">
+          <use href="#coquette-bow"></use>
+        </svg>
+        <span class="font-serif font-bold text-lg sm:text-xl text-coquette-berry tracking-tight">
+          Michaela's Journey
+        </span>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <ul class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold text-coquette-deep">
+        <li><a href="#home" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Home</a></li>
+        <li><a href="#kindergarten" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Kindergarten</a></li>
+        <li><a href="#elementary" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Elementary</a></li>
+        <li><a href="#highschool" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">High School</a></li>
+        <li><a href="#college" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">College</a></li>
+        <li><a href="#reflections" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Reflections</a></li>
+        <li><a href="#future" class="px-3 py-2 rounded-full bg-coquette-petal/70 text-coquette-berry hover:bg-coquette-ribbon hover:text-white transition">Soon ✨</a></li>
+      </ul>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-2xl bg-coquette-blush text-coquette-berry border border-coquette-petal focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-b border-coquette-petal px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🎀 Home</a>
+      <a href="#kindergarten" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🧸 Kindergarten</a>
+      <a href="#elementary" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">📚 Elementary</a>
+      <a href="#highschool" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🌸 High School</a>
+      <a href="#college" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🎓 College</a>
+      <a href="#reflections" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">💌 My Reflections</a>
+      <a href="#future" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold bg-coquette-blush text-coquette-berry">✨ Soon &amp; Future Goals</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+       ===================================================================== -->
+  <section id="home" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="coquette-card lace-border rounded-[2.25rem] p-8 sm:p-14 text-center relative overflow-hidden">
+        <!-- Decorative Corner Sparkles -->
+        <span class="absolute top-6 left-7 text-coquette-ribbon text-xl select-none">✦</span>
+        <span class="absolute top-6 right-7 text-coquette-ribbon text-xl select-none">✦</span>
+        <span class="absolute bottom-6 left-7 text-coquette-ribbon text-xl select-none">❀</span>
+        <span class="absolute bottom-6 right-7 text-coquette-ribbon text-xl select-none">❀</span>
+
+        <!-- Floating Coquette Bow -->
+        <div class="flex justify-center mb-4">
+          <svg class="w-24 h-14 animate-float">
+            <use href="#coquette-bow"></use>
+          </svg>
+        </div>
+
+        <p class="inline-block px-4 py-1.5 rounded-full bg-coquette-blush border border-coquette-petal text-xs sm:text-sm font-bold uppercase tracking-widest text-coquette-berry mb-4">
+          Academic E-Portfolio &bull; Digital Scrapbook
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-coquette-deep leading-tight mb-5">
+          Michaela’s <span class="italic text-coquette-berry">Academic Journey</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-coquette-deep/85 leading-relaxed mb-8">
+          Welcome to my digital keepsake! From my very first ABCs in Kindergarten to pursuing my dreams in College, this portfolio celebrates every milestone, lesson, award, and cherished memory along the way.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a href="#kindergarten" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-coquette-berry text-white font-bold shadow-md hover:bg-coquette-deep transition transform hover:-translate-y-0.5">
+            Explore My Timeline 🎀
+          </a>
+          <a href="#reflections" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-coquette-berry border-2 border-coquette-petal font-bold hover:bg-coquette-blush transition">
+            Read My Reflections 💌
+          </a>
+        </div>
+
+        <!-- Quick Stage Jump Pills -->
+        <div class="mt-10 pt-6 border-t border-coquette-petal/70 flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-semibold text-coquette-berry">
+          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">🧸 Kindergarten</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">📚 Elementary</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">🌸 High School</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">🎓 College</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">✨ Future Dreams</span>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           GITHUB PAGES QUICK-START GUIDE BANNER (Helpful tip for Michaela)
+           You can delete this <aside> block once your site is finished!
+           ================================================================= -->
+      <aside class="mt-6 rounded-3xl bg-white/90 border border-dashed border-coquette-ribbon p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">🌷</span>
+          <div>
+            <p class="font-bold text-coquette-deep">How to add your photos &amp; videos for GitHub Pages:</p>
+            <p class="text-coquette-deep/80">
+              Use the <strong>"+ Preview / Add Photo or Video"</strong> button in any section below to test your media right now, or upload your files into an <code class="px-1.5 py-0.5 rounded bg-coquette-blush text-coquette-berry font-mono text-xs">images/</code> folder in your GitHub repo and replace the <code class="px-1.5 py-0.5 rounded bg-coquette-blush text-coquette-berry font-mono text-xs">src="..."</code> links in this code!
+            </p>
+          </div>
+        </div>
+        <button onclick="this.parentElement.remove()" class="self-end sm:self-center shrink-0 px-3.5 py-1.5 rounded-full bg-coquette-blush text-coquette-berry font-bold text-xs hover:bg-coquette-petal transition">
+          Got it! ✕
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN TIMELINE CONTENT
+       ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20 pb-20">
+
+    <!-- ===================================================================
+         STAGE 1: KINDERGARTEN
+         =================================================================== -->
+    <section id="kindergarten" class="scroll-mt-24">
+      <!-- Stage Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
+            Chapter 01 &bull; Where It All Began
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
+            <span>Kindergarten Days</span>
+            <svg class="w-11 h-7 inline-block"><use href="#coquette-bow"></use></svg>
+          </h2>
+        </div>
+
+        <!-- Interactive Local File Uploader Button for Instant Preview -->
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry font-bold text-xs sm:text-sm shadow-sm hover:bg-coquette-blush transition self-start md:self-auto">
+          <span>📸 + Add / Preview Media</span>
+          <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaUpload(event, 'kinder-gallery')" />
+        </label>
+      </div>
+
+      <!-- Story & Achievements Summary Card (EDIT YOUR TEXT HERE) -->
+      <div class="coquette-card rounded-3xl p-6 sm:p-8 mb-8">
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
+              My First Steps in Learning &amp; Curiosity
+            </h3>
+            <!-- EDITABLE PARAGRAPH: Replace with your Kindergarten school name, year, and favorite memories -->
+            <p class="text-coquette-deep/90 leading-relaxed">
+              [Write your Kindergarten story here! For example: During my Kindergarten years at <strong>Your Kindergarten School Name</strong>, I discovered the joy of storytelling, coloring, singing nursery rhymes, and making my very first friends. Stepping onto the stage for my moving-up ceremony was my earliest proudest moment!]
+            </p>
+          </div>
+          <!-- Highlights / Awards Box -->
+          <div class="bg-coquette-cream rounded-2xl p-5 border border-coquette-petal">
+            <h4 class="font-serif font-bold text-coquette-berry mb-2.5 flex items-center gap-2">
+              <span>🎀</span> Kindergarten Highlights
+            </h4>
+            <ul class="space-y-2 text-sm text-coquette-deep/90">
+              <li>✦ <strong>School:</strong> [Add School Name]</li>
+              <li>✦ <strong>Award:</strong> [e.g., Most Cheerful / Star Reader]</li>
+              <li>✦ <strong>Favorite Memory:</strong> [e.g., Moving-Up Dance]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo & Video Gallery Grid for Kindergarten -->
+      <div id="kinder-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- ===============================================================
+             ADD YOUR KINDERGARTEN PHOTO 1 HERE
+             Replace the src URL below with your own image path, e.g.:
+             src="images/kinder-graduation.jpg"
+             =============================================================== -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
+            <img
+              src="https://placehold.co/600x450/FFEBF2/C25975?text=Kindergarten+Photo+1%0A(Replace+with+images/kinder1.jpg)"
+              onerror="this.src='https://placehold.co/600x450/FFEBF2/C25975?text=Photo+Placeholder'"
+              alt="Kindergarten Moving Up Ceremony"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </span>
+          </div>
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
+            <p class="font-serif font-semibold text-coquette-deep text-base">
+              Kindergarten Moving-Up Day 🎓
+            </p>
+            <p class="text-xs text-coquette-deep/70 mt-1">
+              [Add date &amp; short caption about this photo]
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             ADD YOUR KINDERGARTEN PHOTO 2 HERE
+             Replace src with e.g. src="images/kinder2.jpg"
+             =============================================================== -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
+            <img
+              src="https://placehold.co/600x450/FFD6E5/7A3045?text=Kindergarten+Photo+2%0A(Replace+with+images/kinder2.jpg)"
+              onerror="this.src='https://placehold.co/600x450/FFD6E5/7A3045?text=Photo+Placeholder'"
+              alt="First Ribbon Award in Kindergarten"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </span>
+          </div>
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
+            <p class="font-serif font-semibold text-coquette-deep text-base">
+              My Very First Ribbon Award 🏅
+            </p>
+            <p class="text-xs text-coquette-deep/70 mt-1">
+              [Add date &amp; short caption about this achievement]
+         
