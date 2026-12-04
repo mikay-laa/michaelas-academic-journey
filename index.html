@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Michaela's Academic Journey | E-Portfolio</title>
+  <title>Michaela's Academic Journey | Coquette E-Portfolio</title>
 
   <!-- Tailwind CSS for responsive layout & utility styling -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,21 +39,21 @@
     };
   </script>
 
-  <!-- Custom Coquette Decorative Styles (Scalloped Lace Borders, Polaroids & Animations) -->
+  <!-- Custom Coquette Decorative Styles & Live Editor Indicators -->
   <style>
     body {
       background-color: #FFF9FB;
       background-image:
-        radial-gradient(#FFD6E5 1px, transparent 1px),
-        radial-gradient(#FFEBF2 1px, #FFF9FB 1px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+        radial-gradient(#FFD6E5 1.1px, transparent 1.1px),
+        radial-gradient(#FFEBF2 1.1px, #FFF9FB 1.1px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
       color: #5E2B3A;
     }
 
     /* Glassmorphism Coquette Card */
     .coquette-card {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid #FFD6E5;
@@ -73,24 +73,49 @@
       pointer-events: none;
     }
 
-    /* Polaroid Photo Card */
+    /* Polaroid Photo & Video Frame */
     .polaroid-frame {
       background: #FFFFFF;
       padding: 12px 12px 20px 12px;
-      border-radius: 18px;
-      border: 1px solid #FFD6E5;
+      border-radius: 20px;
+      border: 1.5px solid #FFD6E5;
       box-shadow: 0 8px 24px rgba(194, 89, 117, 0.12);
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
     }
     .polaroid-frame:hover {
-      transform: translateY(-6px) rotate(-1deg);
-      box-shadow: 0 16px 32px rgba(194, 89, 117, 0.22);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(194, 89, 117, 0.2);
+    }
+
+    /* Visual cues when Edit Mode is active */
+    body.editor-active [contenteditable="true"] {
+      outline: 1.5px dashed rgba(244, 143, 177, 0.75);
+      outline-offset: 3px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, outline-color 0.2s ease;
+      cursor: text;
+    }
+    body.editor-active [contenteditable="true"]:hover {
+      background-color: rgba(255, 235, 242, 0.45);
+      outline-color: #C25975;
+    }
+    body.editor-active [contenteditable="true"]:focus {
+      background-color: rgba(255, 235, 242, 0.75);
+      outline: 2px solid #C25975;
+    }
+
+    /* Hide editor controls cleanly when in Preview Mode */
+    body:not(.editor-active) .edit-only-badge {
+      display: none !important;
+    }
+    body.editor-active .preview-only-badge {
+      display: none !important;
     }
 
     /* Gentle Floating Animation for Bows */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
     }
     .animate-float {
       animation: floatSlow 4.5s ease-in-out infinite;
@@ -110,151 +135,151 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-coquette-petal selection:text-coquette-deep overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-coquette-petal selection:text-coquette-deep overflow-x-hidden editor-active">
 
   <!-- =====================================================================
-       REUSABLE SVG COQUETTE BOW SYMBOL (Used across headers and cards)
+       REUSABLE SVG COQUETTE BOW SYMBOL
        ===================================================================== -->
   <svg class="hidden" aria-hidden="true">
     <defs>
       <symbol id="coquette-bow" viewBox="0 0 120 70">
-        <!-- Left Loop -->
         <path d="M56 33 C36 8, 8 10, 12 33 C15 50, 38 45, 56 35 Z" fill="#FFD6E5" stroke="#C25975" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M52 33 C38 18, 20 20, 22 32 C24 41, 39 39, 52 34 Z" fill="#FFEBF2"/>
-        <!-- Right Loop -->
         <path d="M64 33 C84 8, 112 10, 108 33 C105 50, 82 45, 64 35 Z" fill="#FFD6E5" stroke="#C25975" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M68 33 C82 18, 100 20, 98 32 C96 41, 81 39, 68 34 Z" fill="#FFEBF2"/>
-        <!-- Left Ribbon Tail -->
         <path d="M55 37 C46 50, 32 58, 22 64 L32 65 L37 57 C45 50, 52 43, 58 38 Z" fill="#F48FB1" stroke="#C25975" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Right Ribbon Tail -->
         <path d="M65 37 C74 50, 88 58, 98 64 L88 65 L83 57 C75 50, 68 43, 62 38 Z" fill="#F48FB1" stroke="#C25975" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Center Knot -->
         <rect x="52" y="26" width="16" height="15" rx="6" fill="#F48FB1" stroke="#C25975" stroke-width="2.5"/>
-        <!-- Pearl Accent -->
         <circle cx="60" cy="33.5" r="3" fill="#FFF9FB"/>
       </symbol>
     </defs>
   </svg>
 
   <!-- =====================================================================
+       FLOATING LIVE EDITOR TOOLBAR (Tap any text or media box to customize!)
+       Automatically excluded when you click "Save & Download index.html"
+       ===================================================================== -->
+  <div id="live-editor-toolbar" class="sticky top-0 z-50 bg-gradient-to-r from-coquette-deep via-coquette-berry to-coquette-deep text-white px-3 sm:px-6 py-2.5 shadow-lg border-b border-coquette-petal/40">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold">🎀 Builder Bar</span>
+        <span class="hidden md:inline text-coquette-blush">Tap any text to type &bull; Tap any pink box to insert your photo/video</span>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto sm:ml-0">
+        <!-- Toggle between Edit Mode and Clean Preview Mode -->
+        <button id="toggle-edit-btn" onclick="toggleEditorMode()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span id="toggle-edit-icon">✏️</span>
+          <span id="toggle-edit-label">Edit Mode: ON</span>
+        </button>
+
+        <!-- Download finished index.html for GitHub -->
+        <button onclick="downloadFinishedHTML()" class="px-4 py-1.5 rounded-full bg-white text-coquette-berry hover:bg-coquette-blush text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-1.5">
+          <span>💾 Save &amp; Download index.html</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        NAVIGATION BAR (Sticky & Mobile Responsive)
        ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-coquette-petal shadow-sm">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-      <!-- Brand / Title -->
+  <header class="sticky top-[46px] sm:top-[48px] z-40 bg-white/90 backdrop-blur-md border-b border-coquette-petal shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
       <a href="#home" class="flex items-center gap-2 group">
-        <svg class="w-9 h-6 transition-transform duration-300 group-hover:scale-110">
+        <svg class="w-8 h-5 transition-transform duration-300 group-hover:scale-110">
           <use href="#coquette-bow"></use>
         </svg>
-        <span class="font-serif font-bold text-lg sm:text-xl text-coquette-berry tracking-tight">
+        <span class="font-serif font-bold text-base sm:text-lg text-coquette-berry tracking-tight">
           Michaela's Journey
         </span>
       </a>
 
       <!-- Desktop Menu Links -->
-      <ul class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold text-coquette-deep">
-        <li><a href="#home" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Home</a></li>
-        <li><a href="#kindergarten" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Kindergarten</a></li>
-        <li><a href="#elementary" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Elementary</a></li>
-        <li><a href="#highschool" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">High School</a></li>
-        <li><a href="#college" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">College</a></li>
-        <li><a href="#reflections" class="px-3 py-2 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Reflections</a></li>
-        <li><a href="#future" class="px-3 py-2 rounded-full bg-coquette-petal/70 text-coquette-berry hover:bg-coquette-ribbon hover:text-white transition">Soon ✨</a></li>
+      <ul class="hidden lg:flex items-center gap-1 text-xs font-bold text-coquette-deep">
+        <li><a href="#daycare" class="px-2.5 py-1.5 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Daycare</a></li>
+        <li><a href="#kindergarten" class="px-2.5 py-1.5 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Kindergarten</a></li>
+        <li><a href="#elementary" class="px-2.5 py-1.5 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Elementary</a></li>
+        <li><a href="#highschool" class="px-2.5 py-1.5 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">High School</a></li>
+        <li><a href="#college" class="px-2.5 py-1.5 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">College</a></li>
+        <li><a href="#reflections" class="px-2.5 py-1.5 rounded-full hover:bg-coquette-blush hover:text-coquette-berry transition">Reflections</a></li>
+        <li><a href="#future" class="px-3 py-1.5 rounded-full bg-coquette-petal/75 text-coquette-berry hover:bg-coquette-ribbon hover:text-white transition">Soon ✨</a></li>
       </ul>
 
       <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-2xl bg-coquette-blush text-coquette-berry border border-coquette-petal focus:outline-none">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-2xl bg-coquette-blush text-coquette-berry border border-coquette-petal focus:outline-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </nav>
 
     <!-- Mobile Dropdown Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-b border-coquette-petal px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
-      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🎀 Home</a>
-      <a href="#kindergarten" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🧸 Kindergarten</a>
-      <a href="#elementary" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">📚 Elementary</a>
-      <a href="#highschool" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🌸 High School</a>
-      <a href="#college" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">🎓 College</a>
-      <a href="#reflections" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold text-coquette-deep hover:bg-coquette-blush">💌 My Reflections</a>
-      <a href="#future" class="mobile-link block px-4 py-2.5 rounded-2xl font-semibold bg-coquette-blush text-coquette-berry">✨ Soon &amp; Future Goals</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 border-b border-coquette-petal px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#daycare" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold text-coquette-deep hover:bg-coquette-blush">🍼 Daycare Journey</a>
+      <a href="#kindergarten" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold text-coquette-deep hover:bg-coquette-blush">🧸 Kindergarten Days</a>
+      <a href="#elementary" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold text-coquette-deep hover:bg-coquette-blush">📚 Elementary Years</a>
+      <a href="#highschool" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold text-coquette-deep hover:bg-coquette-blush">🌸 High School Chapter</a>
+      <a href="#college" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold text-coquette-deep hover:bg-coquette-blush">🎓 College Journey</a>
+      <a href="#reflections" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold text-coquette-deep hover:bg-coquette-blush">💌 Heartfelt Reflections</a>
+      <a href="#future" class="mobile-link block px-4 py-2 rounded-2xl text-sm font-semibold bg-coquette-blush text-coquette-berry">✨ Future Dreams &amp; Soon</a>
     </div>
   </header>
 
   <!-- =====================================================================
        HERO SECTION
        ===================================================================== -->
-  <section id="home" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+  <section id="home" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto">
-      <div class="coquette-card lace-border rounded-[2.25rem] p-8 sm:p-14 text-center relative overflow-hidden">
-        <!-- Decorative Corner Sparkles -->
-        <span class="absolute top-6 left-7 text-coquette-ribbon text-xl select-none">✦</span>
-        <span class="absolute top-6 right-7 text-coquette-ribbon text-xl select-none">✦</span>
-        <span class="absolute bottom-6 left-7 text-coquette-ribbon text-xl select-none">❀</span>
-        <span class="absolute bottom-6 right-7 text-coquette-ribbon text-xl select-none">❀</span>
+      <div class="coquette-card lace-border rounded-[2.25rem] p-7 sm:p-14 text-center relative overflow-hidden">
+        <span class="absolute top-5 left-6 text-coquette-ribbon text-xl select-none">✦</span>
+        <span class="absolute top-5 right-6 text-coquette-ribbon text-xl select-none">✦</span>
+        <span class="absolute bottom-5 left-6 text-coquette-ribbon text-xl select-none">❀</span>
+        <span class="absolute bottom-5 right-6 text-coquette-ribbon text-xl select-none">❀</span>
 
-        <!-- Floating Coquette Bow -->
-        <div class="flex justify-center mb-4">
+        <div class="flex justify-center mb-3">
           <svg class="w-24 h-14 animate-float">
             <use href="#coquette-bow"></use>
           </svg>
         </div>
 
-        <p class="inline-block px-4 py-1.5 rounded-full bg-coquette-blush border border-coquette-petal text-xs sm:text-sm font-bold uppercase tracking-widest text-coquette-berry mb-4">
+        <p contenteditable="true" class="inline-block px-4 py-1.5 rounded-full bg-coquette-blush border border-coquette-petal text-xs sm:text-sm font-bold uppercase tracking-widest text-coquette-berry mb-4">
           Academic E-Portfolio &bull; Digital Scrapbook
         </p>
 
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-coquette-deep leading-tight mb-5">
+        <h1 contenteditable="true" class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-coquette-deep leading-tight mb-4">
           Michaela’s <span class="italic text-coquette-berry">Academic Journey</span>
         </h1>
 
-        <p class="max-w-2xl mx-auto text-base sm:text-lg text-coquette-deep/85 leading-relaxed mb-8">
-          Welcome to my digital keepsake! From my very first ABCs in Kindergarten to pursuing my dreams in College, this portfolio celebrates every milestone, lesson, award, and cherished memory along the way.
+        <p contenteditable="true" class="max-w-2xl mx-auto text-sm sm:text-lg text-coquette-deep/85 leading-relaxed mb-7">
+          Welcome to my digital keepsake! From my very first days in Daycare and Kindergarten to pursuing my dreams in College, this portfolio celebrates every milestone, lesson, award, and cherished memory along the way.
         </p>
 
         <!-- Action Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-          <a href="#kindergarten" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-coquette-berry text-white font-bold shadow-md hover:bg-coquette-deep transition transform hover:-translate-y-0.5">
-            Explore My Timeline 🎀
+          <a href="#daycare" class="w-full sm:w-auto px-7 py-3 rounded-full bg-coquette-berry text-white font-bold shadow-md hover:bg-coquette-deep transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+            Start at Daycare 🎀
           </a>
-          <a href="#reflections" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-coquette-berry border-2 border-coquette-petal font-bold hover:bg-coquette-blush transition">
+          <a href="#reflections" class="w-full sm:w-auto px-7 py-3 rounded-full bg-white text-coquette-berry border-2 border-coquette-petal font-bold hover:bg-coquette-blush transition text-sm sm:text-base">
             Read My Reflections 💌
           </a>
         </div>
 
         <!-- Quick Stage Jump Pills -->
-        <div class="mt-10 pt-6 border-t border-coquette-petal/70 flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-semibold text-coquette-berry">
-          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">🧸 Kindergarten</span>
-          <span>&rarr;</span>
-          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">📚 Elementary</span>
-          <span>&rarr;</span>
-          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">🌸 High School</span>
-          <span>&rarr;</span>
-          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">🎓 College</span>
-          <span>&rarr;</span>
-          <span class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal">✨ Future Dreams</span>
+        <div class="mt-9 pt-6 border-t border-coquette-petal/70 flex flex-wrap justify-center gap-1.5 sm:gap-2 text-xs font-bold text-coquette-berry">
+          <a href="#daycare" class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal hover:bg-coquette-blush transition">🍼 Daycare</a>
+          <span class="self-center">&rarr;</span>
+          <a href="#kindergarten" class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal hover:bg-coquette-blush transition">🧸 Kindergarten</a>
+          <span class="self-center">&rarr;</span>
+          <a href="#elementary" class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal hover:bg-coquette-blush transition">📚 Elementary</a>
+          <span class="self-center">&rarr;</span>
+          <a href="#highschool" class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal hover:bg-coquette-blush transition">🌸 High School</a>
+          <span class="self-center">&rarr;</span>
+          <a href="#college" class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal hover:bg-coquette-blush transition">🎓 College</a>
+          <span class="self-center">&rarr;</span>
+          <a href="#future" class="px-3 py-1 rounded-full bg-coquette-cream border border-coquette-petal hover:bg-coquette-blush transition">✨ Soon</a>
         </div>
       </div>
-
-      <!-- =================================================================
-           GITHUB PAGES QUICK-START GUIDE BANNER (Helpful tip for Michaela)
-           You can delete this <aside> block once your site is finished!
-           ================================================================= -->
-      <aside class="mt-6 rounded-3xl bg-white/90 border border-dashed border-coquette-ribbon p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
-        <div class="flex items-start gap-3">
-          <span class="text-2xl">🌷</span>
-          <div>
-            <p class="font-bold text-coquette-deep">How to add your photos &amp; videos for GitHub Pages:</p>
-            <p class="text-coquette-deep/80">
-              Use the <strong>"+ Preview / Add Photo or Video"</strong> button in any section below to test your media right now, or upload your files into an <code class="px-1.5 py-0.5 rounded bg-coquette-blush text-coquette-berry font-mono text-xs">images/</code> folder in your GitHub repo and replace the <code class="px-1.5 py-0.5 rounded bg-coquette-blush text-coquette-berry font-mono text-xs">src="..."</code> links in this code!
-            </p>
-          </div>
-        </div>
-        <button onclick="this.parentElement.remove()" class="self-end sm:self-center shrink-0 px-3.5 py-1.5 rounded-full bg-coquette-blush text-coquette-berry font-bold text-xs hover:bg-coquette-petal transition">
-          Got it! ✕
-        </button>
-      </aside>
     </div>
   </section>
 
@@ -264,134 +289,148 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20 pb-20">
 
     <!-- ===================================================================
-         STAGE 1: KINDERGARTEN
+         CHAPTER 01: DAYCARE JOURNEY (NEW!)
          =================================================================== -->
-    <section id="kindergarten" class="scroll-mt-24">
-      <!-- Stage Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
-            Chapter 01 &bull; Where It All Began
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
-            <span>Kindergarten Days</span>
-            <svg class="w-11 h-7 inline-block"><use href="#coquette-bow"></use></svg>
-          </h2>
-        </div>
-
-        <!-- Interactive Local File Uploader Button for Instant Preview -->
-        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry font-bold text-xs sm:text-sm shadow-sm hover:bg-coquette-blush transition self-start md:self-auto">
-          <span>📸 + Add / Preview Media</span>
-          <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaUpload(event, 'kinder-gallery')" />
-        </label>
+    <section id="daycare" class="scroll-mt-28">
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
+          Chapter 01 &bull; Tiny Steps &amp; First Smiles
+        </span>
+        <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
+          <span>Daycare Journey</span>
+          <svg class="w-11 h-7 inline-block shrink-0"><use href="#coquette-bow"></use></svg>
+        </h2>
       </div>
 
-      <!-- Story & Achievements Summary Card (EDIT YOUR TEXT HERE) -->
+      <!-- Editable Story & Highlights Card -->
       <div class="coquette-card rounded-3xl p-6 sm:p-8 mb-8">
         <div class="grid md:grid-cols-3 gap-6 items-center">
           <div class="md:col-span-2 space-y-3">
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
-              My First Steps in Learning &amp; Curiosity
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
+              My Very First Classroom &amp; Playmates
             </h3>
-            <!-- EDITABLE PARAGRAPH: Replace with your Kindergarten school name, year, and favorite memories -->
-            <p class="text-coquette-deep/90 leading-relaxed">
-              [Write your Kindergarten story here! For example: During my Kindergarten years at <strong>Your Kindergarten School Name</strong>, I discovered the joy of storytelling, coloring, singing nursery rhymes, and making my very first friends. Stepping onto the stage for my moving-up ceremony was my earliest proudest moment!]
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base">
+              Tap here to write your Daycare story! Share the name of your Daycare center, how it felt stepping away from home for the first time, learning shapes, colors, songs, and making your very first childhood friends.
             </p>
           </div>
-          <!-- Highlights / Awards Box -->
           <div class="bg-coquette-cream rounded-2xl p-5 border border-coquette-petal">
             <h4 class="font-serif font-bold text-coquette-berry mb-2.5 flex items-center gap-2">
-              <span>🎀</span> Kindergarten Highlights
+              <span>🍼</span> Daycare Highlights
             </h4>
             <ul class="space-y-2 text-sm text-coquette-deep/90">
-              <li>✦ <strong>School:</strong> [Add School Name]</li>
-              <li>✦ <strong>Award:</strong> [e.g., Most Cheerful / Star Reader]</li>
-              <li>✦ <strong>Favorite Memory:</strong> [e.g., Moving-Up Dance]</li>
+              <li>✦ <strong>Center:</strong> <span contenteditable="true">[Tap to add Daycare Center]</span></li>
+              <li>✦ <strong>First Award:</strong> <span contenteditable="true">[e.g., Little Star / Best in Coloring]</span></li>
+              <li>✦ <strong>Favorite Activity:</strong> <span contenteditable="true">[e.g., Storytime &amp; Action Songs]</span></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Photo & Video Gallery Grid for Kindergarten -->
-      <div id="kinder-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Direct-in-Box Media Grid (2 Photos + 1 Video) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- ===============================================================
-             ADD YOUR KINDERGARTEN PHOTO 1 HERE
-             Replace the src URL below with your own image path, e.g.:
-             src="images/kinder-graduation.jpg"
-             =============================================================== -->
+        <!-- DAYCARE PHOTO BOX 1 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFEBF2/C25975?text=Kindergarten+Photo+1%0A(Replace+with+images/kinder1.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFEBF2/C25975?text=Photo+Placeholder'"
-              alt="Kindergarten Moving Up Ceremony"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="First Day in Daycare" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <!-- Placeholder Prompt Inside Box -->
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-2">📸</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm sm:text-base">Tap Box to Insert Photo</p>
+              <p class="text-xs text-coquette-deep/70 mt-1">First Day in Daycare</p>
+            </div>
+            <!-- Corner Badges -->
+            <span class="edit-only-badge absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+              📷 Choose Photo
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
           <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Kindergarten Moving-Up Day 🎓
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-base">
+              First Day in Daycare 🍼
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add date &amp; short caption about this photo]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add year &amp; caption]
             </p>
           </div>
         </article>
 
-        <!-- ===============================================================
-             ADD YOUR KINDERGARTEN PHOTO 2 HERE
-             Replace src with e.g. src="images/kinder2.jpg"
-             =============================================================== -->
+        <!-- DAYCARE PHOTO BOX 2 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFD6E5/7A3045?text=Kindergarten+Photo+2%0A(Replace+with+images/kinder2.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFD6E5/7A3045?text=Photo+Placeholder'"
-              alt="First Ribbon Award in Kindergarten"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-petal/
+            45 border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Daycare Moving Up" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-2">🎀</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm sm:text-base">Tap Box to Insert Photo</p>
+              <p class="text-xs text-coquette-deep/70 mt-1">Daycare Recognition / Moving Up</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+              📷 Choose Photo
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
           <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              My Very First Ribbon Award 🏅
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-base">
+              Daycare Recognition &amp; Moving Up 🏅
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add date &amp; short caption about this achievement]
-               </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add year &amp; caption]
+            </p>
           </div>
         </article>
-
-        <!-- ===============================================================
-             ADD YOUR KINDERGARTEN VIDEO HERE
-             Option A (Local MP4 in GitHub): Replace <video> source with "videos/kinder-clip.mp4"
-             Option B (YouTube): Replace with <iframe class="w-full h-full" src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
-             =============================================================== -->
+            <!-- DAYCARE VIDEO BOX -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush flex items-center justify-center">
-            <video controls poster="https://placehold.co/600x450/FFF9FB/C25975?text=Kindergarten+Video+Slot%0A(Add+videos/kinder.mp4)" class="w-full h-full object-cover">
-              <!-- <source src="videos/kinder.mp4" type="video/mp4" /> -->
-              Your browser does not support the video tag.
-            </video>
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-cream border-2 border-dashed border-coquette-ribbon/70 flex flex-col items-center justify-center">
+            <input type="file" accept="video/*" class="hidden" onchange="replaceVideoInBox(event, this)" />
+            <!-- Video Player (Hidden until chosen) -->
+            <video controls class="slot-video hidden w-full h-full object-cover bg-black"></video>
+            <!-- YouTube / Drive Embed Frame (Hidden until link pasted) -->
+            <iframe class="slot-iframe hidden w-full h-full border-0" allowfullscreen></iframe>
+
+            <!-- Placeholder Prompt Inside Video Box -->
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-1.5">🎬</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Daycare Video Clip</p>
+              <div class="mt-2.5 flex flex-wrap justify-center gap-1.5">
+                <button type="button" onclick="triggerVideoInput(this)" class="px-3 py-1.5 rounded-full bg-coquette-berry text-white text-xs font-bold shadow hover:bg-coquette-deep transition">
+                  📁 Upload Video
+                </button>
+                <button type="button" onclick="openVideoLinkModal(this)" class="px-3 py-1.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry text-xs font-bold hover:bg-coquette-blush transition">
+                  🔗 Paste Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Small Replace Video Pill when a video is already loaded -->
+            <div class="edit-only-badge slot-video-controls hidden absolute top-2 right-2 flex gap-1">
+              <button type="button" onclick="triggerVideoInput(this)" class="px-2.5 py-1 rounded-full bg-coquette-berry/90 text-white text-[10px] font-bold shadow">
+                🔄 Change
+              </button>
+              <button type="button" onclick="openVideoLinkModal(this)" class="px-2.5 py-1 rounded-full bg-white/95 text-coquette-berry text-[10px] font-bold shadow">
+                🔗 Link
+              </button>
+            </div>
           </div>
           <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              School Program Performance 🎬
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-base">
+              Daycare Presentation / Playtime Clip 🎶
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your Kindergarten video clip]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption for your video]
             </p>
           </div>
         </article>
 
       </div>
     </section>
+
     <!-- Delicate Bow Divider -->
     <div class="flex items-center justify-center gap-4">
       <div class="h-px flex-1 bg-gradient-to-r from-transparent via-coquette-ribbon/50 to-transparent"></div>
@@ -400,34 +439,171 @@
     </div>
 
     <!-- ===================================================================
-         STAGE 2: ELEMENTARY SCHOOL
+         CHAPTER 02: KINDERGARTEN DAYS
          =================================================================== -->
-    <section id="elementary" class="scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
-            Chapter 02 &bull; Grades 1 – 6
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
-            <span>Elementary Years</span>
-            <svg class="w-11 h-7 inline-block"><use href="#coquette-bow"></use></svg>
-          </h2>
-        </div>
-         <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry font-bold text-xs sm:text-sm shadow-sm hover:bg-coquette-blush transition self-start md:self-auto">
-          <span>📸 + Add / Preview Media</span>
-          <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaUpload(event, 'elementary-gallery')" />
-        </label>
+    <section id="kindergarten" class="scroll-mt-28">
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
+          Chapter 02 &bull; Curiosity &amp; Early Wonders
+        </span>
+        <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
+          <span>Kindergarten Days</span>
+          <svg class="w-11 h-7 inline-block shrink-0"><use href="#coquette-bow"></use></svg>
+        </h2>
       </div>
 
-      <!-- Story & Achievements Card -->
+      <!-- Editable Story & Highlights Card -->
       <div class="coquette-card rounded-3xl p-6 sm:p-8 mb-8">
         <div class="grid md:grid-cols-3 gap-6 items-center">
           <div class="md:col-span-2 space-y-3">
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
+              My First Steps in Reading &amp; Storytelling
+            </h3>
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base">
+        Tap here to write your Kindergarten story! Share your school name, learning how to read and write your name, dressing up for school programs, and stepping onto the stage for your Kindergarten Moving-Up ceremony.
+            </p>
+          </div>
+          <div class="bg-coquette-cream rounded-2xl p-5 border border-coquette-petal">
+            <h4 class="font-serif font-bold text-coquette-berry mb-2.5 flex items-center gap-2">
+              <span>🧸</span> Kindergarten Highlights
+            </h4>
+            <ul class="space-y-2 text-sm text-coquette-deep/90">
+              <li>✦ <strong>School:</strong> <span contenteditable="true">[Tap to add School Name]</span></li>
+              <li>✦ <strong>Award:</strong> <span contenteditable="true">[e.g., Star Reader / Most Cheerful]</span></li>
+              <li>✦ <strong>Favorite Memory:</strong> <span contenteditable="true">[e.g., Moving-Up Dance]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct-in-Box Media Grid (2 Photos + 1 Video) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- KINDERGARTEN PHOTO BOX 1 -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Kindergarten Moving-Up Day" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-2">📸</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm sm:text-base">Tap Box to Insert Photo</p>
+              <p class="text-xs text-coquette-deep/70 mt-1">Kindergarten Moving-Up Day</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+              📷 Choose Photo
+            </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
+          </div>
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-base">
+              Kindergarten Moving-Up Day 🎓
+            </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add date &amp; caption]
+            </p>
+          </div>
+        </article>
+
+        <!-- KINDERGARTEN PHOTO BOX 2 -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-petal/45 border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="First Ribbon Award" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-2">🎀</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm sm:text-base">Tap Box to Insert Photo</p>
+              <p class="text-xs text-coquette-deep/70 mt-1">My Very First Ribbon Award</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+              📷 Choose Photo
+            </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
+          </div>
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-base">
+              My Very First Ribbon Award 🏅
+            </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add date &amp; caption]
+            </p>
+          </div>
+        </article>
+             <!-- KINDERGARTEN VIDEO BOX -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-cream border-2 border-dashed border-coquette-ribbon/70 flex flex-col items-center justify-center">
+            <input type="file" accept="video/*" class="hidden" onchange="replaceVideoInBox(event, this)" />
+            <video controls class="slot-video hidden w-full h-full object-cover bg-black"></video>
+            <iframe class="slot-iframe hidden w-full h-full border-0" allowfullscreen></iframe>
+
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-1.5">🎬</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Kindergarten Video Slot</p>
+              <div class="mt-2.5 flex flex-wrap justify-center gap-1.5">
+                <button type="button" onclick="triggerVideoInput(this)" class="px-3 py-1.5 rounded-full bg-coquette-berry text-white text-xs font-bold shadow hover:bg-coquette-deep transition">
+                  📁 Upload Video
+                </button>
+                <button type="button" onclick="openVideoLinkModal(this)" class="px-3 py-1.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry text-xs font-bold hover:bg-coquette-blush transition">
+                  🔗 Paste Link
+                </button>
+              </div>
+            </div>
+
+            <div class="edit-only-badge slot-video-controls hidden absolute top-2 right-2 flex gap-1">
+              <button type="button" onclick="triggerVideoInput(this)" class="px-2.5 py-1 rounded-full bg-coquette-berry/90 text-white text-[10px] font-bold shadow">
+                🔄 Change
+              </button>
+              <button type="button" onclick="openVideoLinkModal(this)" class="px-2.5 py-1 rounded-full bg-white/95 text-coquette-berry text-[10px] font-bold shadow">
+                🔗 Link
+              </button>
+            </div>
+          </div>
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-base">
+              School Program Performance 🎬
+            </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption for your video]
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Delicate Bow Divider -->
+    <div class="flex items-center justify-center gap-4">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-coquette-ribbon/50 to-transparent"></div>
+      <svg class="w-12 h-7"><use href="#coquette-bow"></use></svg>
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-coquette-ribbon/50 to-transparent"></div>
+    </div>
+
+    <!-- ===================================================================
+         CHAPTER 03: ELEMENTARY YEARS (GRADES 1–6)
+         =================================================================== -->
+    <section id="elementary" class="scroll-mt-28">
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
+          Chapter 03 &bull; Grades 1 – 6
+        </span>
+        <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
+          <span>Elementary Years</span>
+          <svg class="w-11 h-7 inline-block shrink-0"><use href="#coquette-bow"></use></svg>
+        </h2>
+      </div>
+
+      <!-- Editable Story & Highlights Card -->
+      <div class="coquette-card rounded-3xl p-6 sm:p-8 mb-8">
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
               Building Strong Foundations &amp; Academic Pride
             </h3>
-            <p class="text-coquette-deep/90 leading-relaxed">
-              [Write your Elementary journey here! Share your favorite subjects, school contests, honor roll recognitions, quiz bees, or leadership roles at <strong>Your Elementary School Name</strong> from Grade 1 through Grade 6.]
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base">
+              Tap here to write your Elementary journey! Share your elementary school name, favorite subjects, quiz bees, school contests, honor roll recognitions, and your unforgettable Grade 6 graduation milestone.
             </p>
           </div>
           <div class="bg-coquette-cream rounded-2xl p-5 border border-coquette-petal">
@@ -435,78 +611,133 @@
               <span>📚</span> Elementary Achievements
             </h4>
             <ul class="space-y-2 text-sm text-coquette-deep/90">
-              <li>✦ <strong>School:</strong> [Add Elementary School]</li>
-              <li>✦ <strong>Honors:</strong> [e.g., With Honors / Top Student]</li>
-              <li>✦ <strong>Activities:</strong> [e.g., Journalism / Quiz Bee]</li>
+              <li>✦ <strong>School:</strong> <span contenteditable="true">[Tap to add Elementary School]</span></li>
+              <li>✦ <strong>Honors:</strong> <span contenteditable="true">[e.g., With Honors / Top Student]</span></li>
+              <li>✦ <strong>Activities:</strong> <span contenteditable="true">[e.g., Journalism / Quiz Bee]</span></li>
             </ul>
           </div>
         </div>
       </div>
+      <!-- Direct-in-Box Media Grid (3 Photos + 1 Video) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-      <!-- Elementary Gallery Grid -->
-      <div id="elementary-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- ADD YOUR ELEMENTARY PHOTO 1 HERE -->
+        <!-- ELEMENTARY PHOTO BOX 1 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFEBF2/C25975?text=Elementary+Photo+1%0A(Replace+with+images/elem1.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFEBF2/C25975?text=Photo+Placeholder'"
-              alt="Elementary Recognition Day"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Elementary Recognition Day" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🥇</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">Recognition &amp; Medals</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5
-            px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Elementary Recognition &amp; Medals 🥇
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              Recognition &amp; Medals 🥇
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your Elementary achievement photo]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
 
-        <!-- ADD YOUR ELEMENTARY PHOTO 2 HERE -->
+        <!-- ELEMENTARY PHOTO BOX 2 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFD6E5/7A3045?text=Elementary+Photo+2%0A(Replace+with+images/elem2.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFD6E5/7A3045?text=Photo+Placeholder'"
-              alt="Grade 6 Graduation"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-petal/45 border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="School Contest or Activity" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🏆</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">Contest / School Event</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Grade 6 Graduation Milestone 🎓
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              School Contests &amp; Clubs 🏆
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your Grade 6 graduation photo]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
 
-        <!-- ADD YOUR ELEMENTARY VIDEO HERE -->
+        <!-- ELEMENTARY PHOTO BOX 3 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush flex items-center justify-center">
-            <video controls poster="https://placehold.co/600x450/FFF9FB/C25975?text=Elementary+Video+Slot%0A(Add+videos/elem.mp4)" class="w-full h-full object-cover">
-              <!-- <source src="videos/elem.mp4" type="video/mp4" /> -->
-              Your browser does not support the video tag.
-            </video>
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Grade 6 Graduation" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🎓</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">Grade 6 Graduation</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
+            </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Elementary Event Highlight 🎥
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              Grade 6 Graduation 🎓
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your Elementary video]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
+            </p>
+          </div>
+        </article>
+
+        <!-- ELEMENTARY VIDEO BOX -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-cream border-2 border-dashed border-coquette-ribbon/70 flex flex-col items-center justify-center">
+            <input type="file" accept="video/*" class="hidden" onchange="replaceVideoInBox(event, this)" />
+            <video controls class="slot-video hidden w-full h-full object-cover bg-black"></video>
+            <iframe class="slot-iframe hidden w-full h-full border-0" allowfullscreen></iframe>
+
+            <div
+              class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1">🎥</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Elementary Video</p>
+              <div class="mt-2 flex flex-wrap justify-center gap-1">
+                <button type="button" onclick="triggerVideoInput(this)" class="px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+                  📁 Upload
+                </button>
+                <button type="button" onclick="openVideoLinkModal(this)" class="px-2.5 py-1 rounded-full bg-white border border-coquette-ribbon text-coquette-berry text-[11px] font-bold">
+                  🔗 Link
+                </button>
+              </div>
+            </div>
+
+            <div class="edit-only-badge slot-video-controls hidden absolute top-2 right-2 flex gap-1">
+              <button type="button" onclick="triggerVideoInput(this)" class="px-2 py-0.5 rounded-full bg-coquette-berry/90 text-white text-[10px] font-bold shadow">
+                🔄
+              </button>
+              <button type="button" onclick="openVideoLinkModal(this)" class="px-2 py-0.5 rounded-full bg-white/95 text-coquette-berry text-[10px] font-bold shadow">
+                🔗
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              Elementary Highlight 🎥
+            </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
@@ -520,36 +751,30 @@
       <svg class="w-12 h-7"><use href="#coquette-bow"></use></svg>
       <div class="h-px flex-1 bg-gradient-to-r from-transparent via-coquette-ribbon/50 to-transparent"></div>
     </div>
-    <!-- ===================================================================
-         STAGE 3: HIGH SCHOOL (JHS & SHS)
-         =================================================================== -->
-    <section id="highschool" class="scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
-            Chapter 03 &bull; Junior &amp; Senior High School
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
-            <span>High School Chapters</span>
-            <svg class="w-11 h-7 inline-block"><use href="#coquette-bow"></use></svg>
-          </h2>
-        </div>
 
-        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry font-bold text-xs sm:text-sm shadow-sm hover:bg-coquette-blush transition self-start md:self-auto">
-          <span>📸 + Add / Preview Media</span>
-          <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaUpload(event, 'hs-gallery')" />
-        </label>
+    <!-- ===================================================================
+         CHAPTER 04: HIGH SCHOOL CHAPTER (JHS & SHS)
+         =================================================================== -->
+    <section id="highschool" class="scroll-mt-28">
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-petal/70 text-coquette-berry text-xs font-bold uppercase tracking-wider mb-2">
+          Chapter 04 &bull; Junior &amp; Senior High School
+        </span>
+        <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
+          <span>High School Chapter</span>
+          <svg class="w-11 h-7 inline-block shrink-0"><use href="#coquette-bow"></use></svg>
+        </h2>
       </div>
 
-      <!-- Story & Achievements Card -->
+      <!-- Editable Story & Highlights Card -->
       <div class="coquette-card rounded-3xl p-6 sm:p-8 mb-8">
         <div class="grid md:grid-cols-3 gap-6 items-center">
           <div class="md:col-span-2 space-y-3">
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
               Growth, Leadership &amp; Unforgettable Memories
             </h3>
-            <p class="text-coquette-deep/90 leading-relaxed">
-              [Write your High School story here! Mention your Junior High and Senior High School strand (e.g., STEM, HUMSS, ABM, TVL), research defenses, student council or club leadership, and the friendships that shaped you.]
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base">
+              Tap here to write your High School story! Mention your Junior High and Senior High School strand, research defenses, student council or club leadership, and the friendships that shaped you before college.
             </p>
           </div>
           <div class="bg-coquette-cream rounded-2xl p-5 border border-coquette-petal">
@@ -557,77 +782,133 @@
               <span>🌸</span> High School Milestones
             </h4>
             <ul class="space-y-2 text-sm text-coquette-deep/90">
-              <li>✦ <strong>School &amp; Strand:</strong> [Add School / Strand]</li>
-              <li>✦ <strong>Distinctions:</strong> [e.g., With High Honors]</li>
-              <li>✦ <strong>Leadership:</strong> [e.g., Class Officer / Club Pres.]</li>
+              <li>✦ <strong>School &amp; Strand:</strong> <span contenteditable="true">[Tap to add School / Strand]</span></li>
+              <li>✦ <strong>Distinctions:</strong> <span contenteditable="true">[e.g., With High Honors]</span></li>
+              <li>✦ <strong>Leadership:</strong> <span contenteditable="true">[e.g., Class Officer / Club Pres.]</span></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- High School Gallery Grid -->
-      <div id="hs-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Direct-in-Box Media Grid (3 Photos + 1 Video) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <!-- ADD YOUR HIGH SCHOOL PHOTO 1 HERE -->
+        <!-- HIGH SCHOOL PHOTO BOX 1 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFEBF2/C25975?text=High+School+Photo+1%0A(Replace+with+images/hs1.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFEBF2/C25975?text=Photo+Placeholder'"
-              alt="High School Honors & Research"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Junior High Moving Up" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🌸</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">JHS Moving-Up / Honors</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Senior High School Graduation 🎀
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              JHS Moving-Up &amp; Honors 🌸
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your SHS graduation or honors photo]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
 
-        <!-- ADD YOUR HIGH SCHOOL PHOTO 2 HERE -->
+        <!-- HIGH SCHOOL PHOTO BOX 2 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFD6E5/7A3045?text=High+School+Photo+2%0A(Replace+with+images/hs2.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFD6E5/7A3045?text=Photo+Placeholder'"
-              alt="Research Defense or School Event"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-petal/45 border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Research Defense & Campus Life" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">✨</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">Research Defense / Event</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Research Defense &amp; Campus Life ✨
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              Research Defense &amp; Campus ✨
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your High School activity photo]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
 
-        <!-- ADD YOUR HIGH SCHOOL VIDEO HERE -->
+        <!-- HIGH SCHOOL PHOTO BOX 3 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush flex items-center justify-center">
-            <video controls poster="https://placehold.co/600x450/FFF9FB/C25975?text=High+School+Video+Slot%0A(Add+videos/hs.mp4)" class="w-full h-full object-cover">
-              <!-- <source src="videos/hs.mp4" type="video/mp4" /> -->
-              Your browser does not support the video tag.
-            </video>
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Senior High School Graduation" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🎀</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">SHS Graduation Day</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+               📷 Choose
+            </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              High School Vlog / Highlight Reel 🎞️
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              SHS Graduation Day 🎀
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your High School video]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
+            </p>
+          </div>
+        </article>
+
+        <!-- HIGH SCHOOL VIDEO BOX -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-cream border-2 border-dashed border-coquette-ribbon/70 flex flex-col items-center justify-center">
+            <input type="file" accept="video/*" class="hidden" onchange="replaceVideoInBox(event, this)" />
+            <video controls class="slot-video hidden w-full h-full object-cover bg-black"></video>
+            <iframe class="slot-iframe hidden w-full h-full border-0" allowfullscreen></iframe>
+
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1">🎞️</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">High School Video</p>
+              <div class="mt-2 flex flex-wrap justify-center gap-1">
+                <button type="button" onclick="triggerVideoInput(this)" class="px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+                  📁 Upload
+                </button>
+                <button type="button" onclick="openVideoLinkModal(this)" class="px-2.5 py-1 rounded-full bg-white border border-coquette-ribbon text-coquette-berry text-[11px] font-bold">
+                  🔗 Link
+                </button>
+              </div>
+            </div>
+
+            <div class="edit-only-badge slot-video-controls hidden absolute top-2 right-2 flex gap-1">
+              <button type="button" onclick="triggerVideoInput(this)" class="px-2 py-0.5 rounded-full bg-coquette-berry/90 text-white text-[10px] font-bold shadow">
+                🔄
+              </button>
+              <button type="button" onclick="openVideoLinkModal(this)" class="px-2 py-0.5 rounded-full bg-white/95 text-coquette-berry text-[10px] font-bold shadow">
+                🔗
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              High School Highlight Reel 🎞️
+            </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
@@ -641,36 +922,30 @@
       <svg class="w-12 h-7"><use href="#coquette-bow"></use></svg>
       <div class="h-px flex-1 bg-gradient-to-r from-transparent via-coquette-ribbon/50 to-transparent"></div>
     </div>
-    <!-- ===================================================================
-         STAGE 4: COLLEGE (CURRENT CHAPTER)
-         =================================================================== -->
-    <section id="college" class="scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-berry text-white text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
-            Chapter 04 &bull; Present Day
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
-            <span>College Journey</span>
-            <svg class="w-11 h-7 inline-block"><use href="#coquette-bow"></use></svg>
-          </h2>
-        </div>
 
-        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-coquette-ribbon text-coquette-berry font-bold text-xs sm:text-sm shadow-sm hover:bg-coquette-blush transition self-start md:self-auto">
-          <span>📸 + Add / Preview Media</span>
-          <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaUpload(event, 'college-gallery')" />
-        </label>
+    <!-- ===================================================================
+         CHAPTER 05: COLLEGE JOURNEY (FUTURE EDUCATOR ERA)
+         =================================================================== -->
+    <section id="college" class="scroll-mt-28">
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-coquette-berry text-white text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+          Chapter 05 &bull; Present Day &bull; Future Educator Era
+        </span>
+        <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep flex items-center gap-3">
+          <span>College Journey</span>
+          <svg class="w-11 h-7 inline-block shrink-0"><use href="#coquette-bow"></use></svg>
+        </h2>
       </div>
 
-      <!-- Story & Achievements Card -->
+      <!-- Editable Story & Highlights Card -->
       <div class="coquette-card rounded-3xl p-6 sm:p-8 mb-8 border-2 border-coquette-ribbon/60">
         <div class="grid md:grid-cols-3 gap-6 items-center">
           <div class="md:col-span-2 space-y-3">
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
-              Stepping Into My Dream Degree &amp; Future Career
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-berry">
+              Stepping Into My Dream Degree &amp; Future Educator Era
             </h3>
-            <p class="text-coquette-deep/90 leading-relaxed">
-              [Write about your current College life here! Share your university/college name, your degree program, your favorite major courses, Dean's Lister honors, org involvements, and how college is shaping your independence and passion.]
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base">
+              Tap here to write about your College journey! Share your college/university name, your degree program, teaching demonstrations or major projects, Dean's Lister milestones, and how college is preparing you to inspire future learners.
             </p>
           </div>
           <div class="bg-coquette-cream rounded-2xl p-5 border border-coquette-petal">
@@ -678,78 +953,132 @@
               <span>🎓</span> College Snapshot
             </h4>
             <ul class="space-y-2 text-sm text-coquette-deep/90">
-              <li>✦ <strong>University:</strong> [Add College/University]</li>
-              <li>✦ <strong>Program:</strong> [Add Your Degree / Course]</li>
-              <li>✦ <strong>Achievements:</strong> [e.g., Dean's Lister / Org Officer]</li>
+              <li>✦ <strong>University:</strong> <span contenteditable="true">[Tap to add College/University]</span></li>
+              <li>✦ <strong>Program:</strong> <span contenteditable="true">[e.g., Bachelor of Education]</span></li>
+              <li>✦ <strong>Achievements:</strong> <span contenteditable="true">[e.g., Dean's Lister / Demo Teaching]</span></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- College Gallery Grid -->
-      <div id="college-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- ADD YOUR COLLEGE PHOTO 1 HERE -->
+      <!-- Direct-in-Box Media Grid (3 Photos + 1 Video) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- COLLEGE PHOTO BOX 1 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFEBF2/C25975?text=College+Photo+1%0A(Replace+with+images/college1.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFEBF2/C25975?text=Photo+Placeholder'"
-              alt="University Campus & First Day"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="University Campus Life" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🏛️</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">University Campus Days</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              University Life &amp; Campus Days 🏛️
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              University Campus Days 🏛️
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your College photo]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
 
-        <!-- ADD YOUR COLLEGE PHOTO 2 HERE -->
+        <!-- COLLEGE PHOTO BOX 2 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-            <img
-              src="https://placehold.co/600x450/FFD6E5/7A3045?text=College+Photo+2%0A(Replace+with+images/college2.jpg)"
-              onerror="this.src='https://placehold.co/600x450/FFD6E5/7A3045?text=Photo+Placeholder'"
-              alt="College Project or Dean's List Certificate"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span
-              class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">
-              🔍 View
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-petal/45 border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="Teaching Demo & Presentations" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">📖</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">Demo Teaching / Project</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
             </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              Academic Milestone / Project Presentation 💻
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              Demo Teaching &amp; Projects 📖
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your College project or award]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
 
-        <!-- ADD YOUR COLLEGE VIDEO HERE -->
+        <!-- COLLEGE PHOTO BOX 3 -->
         <article class="polaroid-frame flex flex-col">
-          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush flex items-center justify-center">
-            <video controls poster="https://placehold.co/600x450/FFF9FB/C25975?text=College+Video+Slot%0A(Add+videos/college.mp4)" class="w-full h-full object-cover">
-              <!-- <source src="videos/college.mp4" type="video/mp4" /> -->
-              Your browser does not support the video tag.
-            </video>
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush border-2 border-dashed border-coquette-ribbon/70 group cursor-pointer" onclick="handleSlotClick(this, 'image')">
+            <input type="file" accept="image/*" class="hidden" onchange="replaceImageInBox(event, this)" />
+            <img src="" alt="College Honors & Org Life" class="slot-img hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1.5">🌟</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">Tap Box to Insert Photo</p>
+              <p class="text-[11px] text-coquette-deep/70 mt-0.5">Dean's List / Org Milestone</p>
+            </div>
+            <span class="edit-only-badge absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[10px] font-bold shadow">
+              📷 Choose
+            </span>
+            <button type="button" onclick="openLightboxFromCard(event, this)" class="preview-only-badge hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-coquette-berry shadow-sm">
+              🔍 View
+            </button>
           </div>
-          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-            <p class="font-serif font-semibold text-coquette-deep text-base">
-              A Day in My Life as a College Student 🎀
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              Academic Honors &amp; Orgs 🌟
             </p>
-            <p class="text-xs text-coquette-deep/70 mt-1">
-              [Add caption for your College video]
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
+            </p>
+          </div>
+        </article>
+
+        <!-- COLLEGE VIDEO BOX -->
+        <article class="polaroid-frame flex flex-col">
+          <div class="media-slot relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-cream border-2 border-dashed border-coquette-ribbon/70 flex flex-col items-center justify-center">
+            <input type="file" accept="video/*" class="hidden" onchange="replaceVideoInBox(event, this)" />
+            <video controls class="slot-video hidden w-full h-full object-cover bg-black"></video>
+            <iframe class="slot-iframe hidden w-full h-full border-0" allowfullscreen></iframe>
+
+            <div class="slot-placeholder w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1">🎀</span>
+              <p class="font-serif font-bold text-coquette-berry text-sm">College Video Clip</p>
+              <div class="mt-2 flex flex-wrap justify-center gap-1">
+                <button type="button" onclick="triggerVideoInput(this)" class="px-2.5 py-1 rounded-full bg-coquette-berry text-white text-[11px] font-bold shadow">
+                  📁 Upload
+                </button>
+                <button type="button" onclick="openVideoLinkModal(this)" class="px-2.5 py-1 rounded-full bg-white border border-coquette-ribbon text-coquette-berry text-[11px] font-bold">
+                  🔗 Link
+                </button>
+              </div>
+            </div>
+
+            <div class="edit-only-badge slot-video-controls hidden absolute top-2 right-2 flex gap-1">
+              <button type="button" onclick="triggerVideoInput(this)" class="px-2 py-0.5 rounded-full bg-coquette-berry/90 text-white text-[10px] font-bold shadow">
+                🔄
+              </button>
+              <button type="button" onclick="openVideoLinkModal(this)" class="px-2 py-0.5 rounded-full bg-white/95 text-coquette-berry text-[10px] font-bold shadow">
+                🔗
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+            <p contenteditable="true" class="font-serif font-semibold text-coquette-deep text-sm sm:text-base">
+              A Day in My College Life 🎀
+            </p>
+            <p contenteditable="true" class="text-xs text-coquette-deep/70 mt-1">
+              [Tap to add caption]
             </p>
           </div>
         </article>
@@ -758,61 +1087,85 @@
     </section>
 
     <!-- ===================================================================
-         REFLECTION SECTION ("MY REFLECTIONS" - COQUETTE JOURNAL STYLE)
+         CHAPTER 06: HEARTFELT REFLECTIONS (3 EDITABLE COQUETTE CARDS)
          =================================================================== -->
-    <section id="reflections" class="scroll-mt-24 pt-6">
+    <section id="reflections" class="scroll-mt-28 pt-6">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <div class="flex justify-center mb-2">
           <svg class="w-16 h-10"><use href="#coquette-bow"></use></svg>
         </div>
         <span class="inline-block px-3.5 py-1 rounded-full bg-coquette-blush border border-coquette-petal text-xs font-bold uppercase tracking-widest text-coquette-berry mb-2">
-          Heartfelt Thoughts &amp; Lessons
+          Chapter 06 &bull; Heartfelt Thoughts
         </span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep">
-          My Academic Reflections
+        <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep">
+          Heartfelt Reflections
         </h2>
-        <p class="text-coquette-deep/80 mt-2 text-sm sm:text-base">
-          Looking back at how far I’ve come—every late-night study session, every challenge overcome, and every person who cheered me on.
+        <p contenteditable="true" class="text-coquette-deep/80 mt-2 text-sm sm:text-base">
+          Looking back at every chapter—the lessons learned, the people who believed in me, and how far I’ve grown since Daycare.
         </p>
       </div>
 
-      <!-- Journal Entry Cards Grid -->
-      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- 3 Journal Entry Cards Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
 
-        <!-- Reflection Card 1 -->
-        <article class="coquette-card lace-border rounded-[2rem] p-7 sm:p-9 relative">
-          <div class="flex items-center justify-between text-xs font-bold text-coquette-berry uppercase tracking-wider mb-3">
-            <span>💌 Journal Entry 01</span>
-            <span class="px-3 py-1 rounded-full bg-coquette-blush">Looking Back</span>
+        <!-- Reflection Card 1: Lessons Learned -->
+        <article class="coquette-card lace-border rounded-[2rem] p-6 sm:p-8 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-coquette-berry uppercase tracking-wider mb-3">
+              <span>💌 Reflection 01</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-coquette-blush">Wisdom</span>
+            </div>
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-deep mb-3">
+              Lessons Learned
+            </h3>
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm italic">
+              “Tap here to write about the biggest academic and life lessons you’ve learned from Daycare up to College—perseverance, time management, patience, and believing in yourself even when things get tough.”
+            </p>
           </div>
-          <h3 class="font-serif text-2xl font-bold text-coquette-deep mb-3">
-            From Little Michaela to Today
-          </h3>
-          <p class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base italic">
-            “[Write your personal reflection here! Reflect on how your younger self in Kindergarten and Elementary would feel seeing you in College today. What habits, values, and strengths helped you grow across each stage of school?]”
-          </p>
           <div class="mt-5 pt-4 border-t border-coquette-petal flex items-center justify-between text-xs font-semibold text-coquette-berry">
-            <span>With love, Michaela</span>
+            <span>With grace &amp; grit</span>
             <span>🎀</span>
           </div>
         </article>
 
-        <!-- Reflection Card 2 -->
-        <article class="coquette-card lace-border rounded-[2rem] p-7 sm:p-9 relative">
-          <div class="flex items-center justify-between text-xs font-bold text-coquette-berry uppercase tracking-wider mb-3">
-            <span>🌷 Journal Entry 02</span>
-            <span class="px-3 py-1 rounded-full bg-coquette-blush">Lessons Learned</span>
+        <!-- Reflection Card 2: People Who Inspired Me -->
+        <article class="coquette-card lace-border rounded-[2rem] p-6 sm:p-8 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-coquette-berry uppercase tracking-wider mb-3">
+              <span>🌷 Reflection 02</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-coquette-blush">Gratitude</span>
+            </div>
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-deep mb-3">
+              People Who Inspired Me
+            </h3>
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm italic">
+              “Tap here to dedicate a heartfelt thank-you to your parents, family, teachers from Daycare to College, and friends who cheered for you, guided you, and inspired your dream of becoming an educator.”
+            </p>
           </div>
-          <h3 class="font-serif text-2xl font-bold text-coquette-deep mb-3">
-            Resilience, Gratitude &amp; Purpose
-          </h3>
-          <p
-            class="text-coquette-deep/90 leading-relaxed text-sm sm:text-base italic">
-            “[Write your second reflection here! Share the biggest academic or personal challenge you overcame, the teachers, mentors, and family members you are thankful for, and what education truly means to you.]”
-          </p>
           <div class="mt-5 pt-4 border-t border-coquette-petal flex items-center justify-between text-xs font-semibold text-coquette-berry">
-            <span>Always growing &amp; blooming</span>
+            <span>Forever
+              grateful</span>
             <span>🌸</span>
+          </div>
+        </article>
+
+        <!-- Reflection Card 3: How Far I've Come -->
+        <article class="coquette-card lace-border rounded-[2rem] p-6 sm:p-8 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-coquette-berry uppercase tracking-wider mb-3">
+              <span>✨ Reflection 03</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-coquette-blush">Growth</span>
+            </div>
+            <h3 contenteditable="true" class="font-serif text-xl sm:text-2xl font-bold text-coquette-deep mb-3">
+              How Far I’ve Come
+            </h3>
+            <p contenteditable="true" class="text-coquette-deep/90 leading-relaxed text-sm italic">
+              “Tap here to write a letter to your younger self! Little Michaela in Daycare would be so proud to see the confident, passionate college student you are today.”
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-coquette-petal flex items-center justify-between text-xs font-semibold text-coquette-berry">
+            <span>Love, Michaela</span>
+            <span>💖</span>
           </div>
         </article>
 
@@ -820,68 +1173,89 @@
     </section>
 
     <!-- ===================================================================
-         "SOON / FUTURE GOALS" SECTION
+         CHAPTER 07: FUTURE DREAMS & GOALS ("SOON...")
+         With Interactive Checkable Coquette Bow Checkboxes
          =================================================================== -->
-    <section id="future" class="scroll-mt-24 pt-4">
-      <div class="rounded-[2.5rem] bg-gradient-to-br from-coquette-blush via-white to-coquette-petal/60 border-2 border-coquette-petal p-8 sm:p-12 shadow-lg relative overflow-hidden">
-        <!-- Decorative Corner Bows -->
+    <section id="future" class="scroll-mt-28 pt-4">
+      <div class="rounded-[2.5rem] bg-gradient-to-br from-coquette-blush via-white to-coquette-petal/60 border-2 border-coquette-petal p-7 sm:p-12 shadow-lg relative overflow-hidden">
         <svg class="w-16 h-10 absolute -top-2 right-6 opacity-80"><use href="#coquette-bow"></use></svg>
 
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="inline-block px-4 py-1 rounded-full bg-white border border-coquette-ribbon text-xs font-bold uppercase tracking-widest text-coquette-berry mb-3 shadow-sm">
-            ✨ Chapter 05 &bull; Coming Soon
+            ✨ Chapter 07 &bull; Coming Soon
           </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep">
-            Soon &amp; Future Milestones
+          <h2 contenteditable="true" class="font-serif text-3xl sm:text-4xl font-bold text-coquette-deep">
+            Future Dreams &amp; Goals (“Soon...”)
           </h2>
-          <p class="text-coquette-deep/85 mt-2 text-sm sm:text-base">
-            The best chapters are still being written. Here is my vision board for what’s coming next in my academic and professional journey!
+          <p contenteditable="true" class="text-coquette-deep/85 mt-2 text-sm sm:text-base">
+            The best chapters are still ahead! Tap any goal to edit it, or tap the bow badge to check off milestones as they come true.
           </p>
         </div>
 
-        <!-- Future Vision Board Cards -->
+        <!-- Future Bucket-List / Milestone Cards -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-          <!-- Goal 1 -->
-          <div class="bg-white/90 rounded-3xl p-6 border border-coquette-petal shadow-sm hover:-translate-y-1 transition">
-            <div class="w-12 h-12 rounded-2xl bg-coquette-blush flex items-center justify-center text-2xl mb-4">
-              🎓
+          <!-- Goal 1: Graduating College -->
+          <div class="bg-white/95 rounded-3xl p-6 border border-coquette-petal shadow-sm hover:-translate-y-1 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-coquette-blush flex items-center justify-center text-2xl">
+                  🎓
+                </div>
+                <button type="button" onclick="toggleGoalCheck(this)" aria-label="Check goal" class="goal-check px-3 py-1 rounded-full border border-coquette-ribbon bg-coquette-cream text-coquette-berry text-xs font-bold transition hover:bg-coquette-blush">
+                  🎀 Dreaming
+                </button>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-coquette-berry">Milestone 01 &bull; Soon</span>
+              <h3 contenteditable="true" class="font-serif text-xl font-bold text-coquette-deep mt-1 mb-2">
+                Graduating College
+              </h3>
+              <p contenteditable="true" class="text-sm text-coquette-deep/85 leading-relaxed">
+                Completing my final teaching internship, defending my research/capstone, and marching proudly across the stage in my graduation toga!
+              </p>
             </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-coquette-berry">Milestone 01 &bull; Soon</span>
-            <h3 class="font-serif text-xl font-bold text-coquette-deep mt-1 mb-2">
-              College Graduation &amp; Thesis
-            </h3>
-            <p class="text-sm text-coquette-deep/85 leading-relaxed">
-              [Customize this goal: e.g., Successfully defending my capstone/thesis and marching across the stage with Latin honors!]
-            </p>
           </div>
 
-          <!-- Goal 2 -->
-          <div class="bg-white/90 rounded-3xl p-6 border border-coquette-petal shadow-sm hover:-translate-y-1 transition">
-            <div class="w-12 h-12 rounded-2xl bg-coquette-blush flex items-center justify-center text-2xl mb-4">
-              💼
+          <!-- Goal 2: Passing the Board Exam / Becoming a Licensed Teacher -->
+          <div class="bg-white/95 rounded-3xl p-6 border border-coquette-petal shadow-sm hover:-translate-y-1 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-coquette-blush flex items-center justify-center text-2xl">
+                  📜
+                </div>
+                <button type="button" onclick="toggleGoalCheck(this)" aria-label="Check goal" class="goal-check px-3 py-1 rounded-full border border-coquette-ribbon bg-coquette-cream text-coquette-berry text-xs font-bold transition hover:bg-coquette-blush">
+                  🎀 Dreaming
+                </button>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-coquette-berry">Milestone 02 &bull; Licensure</span>
+              <h3 contenteditable="true" class="font-serif text-xl font-bold text-coquette-deep mt-1 mb-2">
+                Passing the Board Exam (LPT)
+              </h3>
+              <p contenteditable="true" class="text-sm text-coquette-deep/85 leading-relaxed">
+                Reviewing wholeheartedly, passing the Licensure Examination for Professional Teachers, and earning those three dream letters beside my name!
+              </p>
             </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-coquette-berry">Milestone 02 &bull; Career</span>
-            <h3 class="font-serif text-xl font-bold text-coquette-deep mt-1 mb-2">
-              Internship &amp; Dream Profession
-            </h3>
-            <p class="text-sm text-coquette-deep/85 leading-relaxed">
-              [Customize this goal: e.g., Completing my internship, passing my licensure/board exams, and launching my dream career.]
-            </p>
           </div>
 
-          <!-- Goal 3 -->
-          <div class="bg-white/90 rounded-3xl p-6 border border-coquette-petal shadow-sm hover:-translate-y-1 transition sm:col-span-2 lg:col-span-1">
-            <div class="w-12 h-12 rounded-2xl bg-coquette-blush flex items-center justify-center text-2xl mb-4">
-              🌟
+          <!-- Goal 3: Future Classroom Dreams -->
+          <div class="bg-white/95 rounded-3xl p-6 border border-coquette-petal shadow-sm hover:-translate-y-1 transition flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-coquette-blush flex items-center justify-center text-2xl">
+                  🍎
+                </div>
+                <button type="button" onclick="toggleGoalCheck(this)" aria-label="Check goal" class="goal-check px-3 py-1 rounded-full border border-coquette-ribbon bg-coquette-cream text-coquette-berry text-xs font-bold transition hover:bg-coquette-blush">
+                  🎀 Dreaming
+                </button>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-coquette-berry">Milestone 03 &bull; Calling</span>
+              <h3 contenteditable="true" class="font-serif text-xl font-bold text-coquette-deep mt-1 mb-2">
+                Future Classroom Dreams
+              </h3>
+              <p contenteditable="true" class="text-sm text-coquette-deep/85 leading-relaxed">
+                Creating a warm, joyful, and inspiring classroom where every student feels loved, encouraged, and excited to learn every single day.
+              </p>
             </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-coquette-berry">Milestone 03 &bull; Lifelong</span>
-            <h3 class="font-serif text-xl font-bold text-coquette-deep mt-1 mb-2">
-              Giving Back &amp; Lifelong Learning
-            </h3>
-            <p class="text-sm text-coquette-deep/85 leading-relaxed">
-              [Customize this goal: e.g., Continuing to grow, inspiring younger students, and making my family proud every single day.]
-            </p>
           </div>
 
         </div>
@@ -893,14 +1267,14 @@
   <!-- =====================================================================
        FOOTER
        ===================================================================== -->
-  <footer class="bg-white/90 border-t border-coquette-petal py-10 px-4 text-center">
+   <footer class="bg-white/90 border-t border-coquette-petal py-10 px-4 text-center">
     <div class="max-w-4xl mx-auto flex flex-col items-center">
       <svg class="w-14 h-8 mb-3"><use href="#coquette-bow"></use></svg>
-      <p class="font-serif text-xl font-bold text-coquette-berry">
+      <p contenteditable="true" class="font-serif text-xl font-bold text-coquette-berry">
         Michaela’s Academic Journey
       </p>
-      <p class="text-xs sm:text-sm text-coquette-deep/75 mt-1">
-        Crafted with love, ribbons, and academic pride &bull; Hosted on GitHub Pages
+      <p contenteditable="true" class="text-xs sm:text-sm text-coquette-deep/75 mt-1">
+        From Daycare to Future Educator &bull; Crafted with ribbons, love, and gratitude
       </p>
       <p class="text-xs text-coquette-deep/60 mt-4">
         &copy; <span id="current-year"></span> Michaela. All Rights Reserved.
@@ -909,11 +1283,11 @@
   </footer>
 
   <!-- =====================================================================
-       PHOTO LIGHTBOX MODAL (Click any photo card to view full size)
+       PHOTO LIGHTBOX MODAL (Preview Mode full-size photo viewer)
        ===================================================================== -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-coquette-deep/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-coquette-deep/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
     <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-6 border-2 border-coquette-petal shadow-2xl relative" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-coquette-berry text-white font-bold shadow-md hover:bg-coquette-deep transition flex items-center justify-center">
+      <button type="button" onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-coquette-berry text-white font-bold shadow-md hover:bg-coquette-deep transition flex items-center justify-center">
         ✕
       </button>
       <div class="rounded-2xl overflow-hidden bg-coquette-blush max-h-[72vh] flex items-center justify-center">
@@ -927,34 +1301,277 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT: Mobile Menu, Lightbox Viewer & Instant Media Previewer
+       CUSTOM VIDEO LINK MODAL (For YouTube / Google Drive or videos > 25MB)
+       ===================================================================== -->
+  <div id="video-link-modal" class="fixed inset-0 z-50 hidden bg-coquette-deep/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeVideoLinkModal()">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-coquette-petal shadow-2xl relative" onclick="event.stopPropagation()">
+      <h3 class="font-serif text-xl font-bold text-coquette-berry mb-2">
+        🔗 Embed Video Link
+      </h3>
+      <p class="text-xs text-coquette-deep/80 mb-4 leading-relaxed">
+        Paste a <strong>YouTube link</strong>, a <strong>Google Drive share link</strong> (set to "Anyone with the link"), or a GitHub repo path like <code class="bg-coquette-blush px-1 rounded">videos/clip.mp4</code>:
+      </p>
+      <input id="video-link-input" type="text" placeholder="https://youtu.be/... or videos/myclip.mp4" class="w-full px-4 py-2.5 rounded-2xl border border-coquette-ribbon bg-coquette-cream text-sm text-coquette-deep focus:outline-none focus:ring-2 focus:ring-coquette-berry mb-4" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeVideoLinkModal()" class="px-4 py-2 rounded-full bg-coquette-blush text-coquette-berry text-xs font-bold">
+          Cancel
+        </button>
+        <button type="button" onclick="applyVideoLink()" class="px-5 py-2 rounded-full bg-coquette-berry text-white text-xs font-bold shadow">
+          Insert Video ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CUSTOM TOAST NOTIFICATION BOX (Replaces browser alert())
+       ===================================================================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-white border-2 border-coquette-ribbon rounded-2xl p-4 shadow-xl text-xs sm:text-sm text-coquette-deep">
+    <div class="flex items-start gap-2.5">
+      <span id="toast-icon" class="text-lg">🎀</span>
+      <div class="flex-1">
+        <p id="toast-title" class="font-bold text-coquette-berry"></p>
+        <p id="toast-message" class="text-coquette-deep/85 mt-0.5 leading-relaxed"></p>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-coquette-berry font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: Direct-in-Box Media Replacement, Live Editing & HTML Export
        ===================================================================== -->
   <script>
-    // Set dynamic copyright year
+    // Set copyright year
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
     // Mobile Navigation Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
+    // Custom Toast Notification Helper (Never uses window.alert)
+    let toastTimer = null;
+    function showToast(title, message, icon = '🎀', duration = 5500) {
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-box').classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, duration);
+    }
+    function hideToast() {
+      document.getElementById('toast-box').classList.add('hidden');
+    }
 
-    // Lightbox Functions
-    function openLightbox(container) {
-      const img = container.querySelector('img');
-      if (!img) return;
-      const card = container.closest('article');
-      const title = card.querySelector('p.font-serif')?.textContent || "Michaela's Memory";
-      const caption = card.querySelector('p.text-xs')?.textContent || "";
+    // Toggle between Edit Mode and Clean Preview Mode
+    let isEditMode = true;
+    function toggleEditorMode() {
+      isEditMode = !isEditMode;
+      const body = document.body;
+      const icon = document.getElementById('toggle-edit-icon');
+      const label = document.getElementById('toggle-edit-label');
+
+      if (isEditMode) {
+        body.classList.add('editor-active');
+        icon.textContent = '✏️';
+        label.textContent = 'Edit Mode: ON';
+        document.querySelectorAll('[data-editable-preserved="true"]').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+        });
+        showToast('Edit Mode Enabled', 'Tap any text to type, or tap any pink photo/video box to replace it.');
+      } else {
+        body.classList.remove('editor-active');
+        icon.textContent = '👁️';
+        label.textContent = 'Preview Mode';
+        document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+          el.setAttribute('data-editable-preserved', 'true');
+          el.removeAttribute('contenteditable');
+        });
+        showToast('Clean Preview Mode', 'Viewing your e-portfolio just like your teacher and visitors will see it!', '✨');
+      }
+    }
+
+    // Handle tapping directly on a Photo Box
+    function handleSlotClick(slotElement, type) {
+      if (type === 'image') {
+        const img = slotElement.querySelector('.slot-img');
+        const hasImage = img && !img.classList.contains('hidden') && img.src;
+        // In Preview Mode, tapping an existing photo opens the Lightbox
+        if (!isEditMode && hasImage) {
+          openLightboxImage(img, slotElement);
+          return;
+        }
+        // In Edit Mode (or if empty), open the file picker for THIS exact box
+        const input = slotElement.querySelector('input[type="file"]');
+        if (input) input.click();
+      }
+    }
+
+    // Replace Photo directly inside its exact Polaroid card using FileReader (Data URL persists on download!)
+    function replaceImageInBox(event, inputElement) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const slot = inputElement.closest('.media-slot');
+      const img = slot.querySelector('.slot-img');
+      const placeholder = slot.querySelector('.slot-placeholder');
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        slot.classList.remove('border-2', 'border-dashed');
+        showToast('Photo Added!', 'Your picture is placed inside the frame. Remember to click "Save & Download index.html" when done!', '📸');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    // Trigger hidden file input inside a Video Box
+    function triggerVideoInput(btn) {
+      const slot = btn.closest('.media-slot');
+      const input = slot.querySelector('input[type="file"]');
+      if (input) input.click();
+    }
+
+    // Replace Video directly inside its exact Polaroid card
+    function replaceVideoInBox(event, inputElement) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const slot = inputElement.closest('.media-slot');
+      const video = slot.querySelector('.slot-video');
+      const iframe = slot.querySelector('.slot-iframe');
+      const placeholder = slot.querySelector('.slot-placeholder');
+      const controls = slot.querySelector('.slot-video-controls');
+
+      const sizeMB = file.size / (1024 * 1024);
+
+      // Hide iframe if previously used
+      iframe.classList.add('hidden');
+      iframe.src = '';
+
+      if (sizeMB <= 15) {
+        // Embed as Data URL so small clips work even in downloaded HTML
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          video.src = e.target.result;
+          video.classList.remove('hidden');
+          if (placeholder) placeholder.classList.add('hidden');
+          if (controls) controls.classList.remove('hidden');
+          slot.classList.remove('border-2', 'border-dashed');
+          showToast('Video Added!', 'Your video is loaded in the box and ready to save!', '🎬');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        // Preview immediately via Object URL + warn about GitHub's 25MB limit
+        const objUrl = URL.createObjectURL(file);
+        video.src = objUrl;
+        video.setAttribute('data-large-local-video', file.name);
+        video.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        if (controls) controls.classList.remove('hidden');
+        slot.classList.remove('border-2', 'border-dashed');
+        showToast(
+          'Large Video (' + sizeMB.toFixed(1) + ' MB)',
+          'Previewing now! Because GitHub blocks files over 25 MB, we recommend uploading this clip to YouTube or Google Drive and using the "🔗 Link" button.',
+          '⚠️',
+          8500
+        );
+      }
+      event.target.value = '';
+    }
+
+    // Video Link Modal Logic (Supports YouTube, Google Drive, or GitHub videos/ path)
+    let activeVideoSlot = null;
+    function openVideoLinkModal(btn) {
+      activeVideoSlot = btn.closest('.media-slot');
+      document.getElementById('video-link-input').value = '';
+      document.getElementById('video-link-modal').classList.remove('hidden');
+    }
+    function closeVideoLinkModal() {
+      document.getElementById('video-link-modal').classList.add('hidden');
+      activeVideoSlot = null;
+    }
+    function applyVideoLink() {
+      if (!activeVideoSlot) return;
+      const raw = document.getElementById('video-link-input').value.trim();
+      if (!raw) return;
+
+      const video = activeVideoSlot.querySelector('.slot-video');
+      const iframe = activeVideoSlot.querySelector('.slot-iframe');
+      const placeholder = activeVideoSlot.querySelector('.slot-placeholder');
+      const controls = activeVideoSlot.querySelector('.slot-video-controls');
+
+      let embedUrl = raw;
+      let isEmbed = false;
+
+      // Convert standard YouTube links to embed URL
+      const ytMatch = raw.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        embedUrl = 'https://www.youtube.com/embed/' + ytMatch[1];
+        isEmbed = true;
+      }
+      // Convert Google Drive share link to preview embed URL
+      const driveMatch = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        embedUrl = 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
+        isEmbed = true;
+      }
+
+      if (isEmbed) {
+        video.classList.add('hidden');
+        video.src = '';
+        iframe.src = embedUrl;
+        iframe.classList.remove('hidden');
+      } else {
+        iframe.classList.add('hidden');
+        iframe.src = '';
+        video.src = embedUrl;
+        video.removeAttribute('data-large-local-video');
+        video.classList.remove('hidden');
+      }
+
+      if (placeholder) placeholder.classList.add('hidden');
+      if (controls) controls.classList.remove('hidden');
+      activeVideoSlot.classList.remove('border-2', 'border-dashed');
+
+      closeVideoLinkModal();
+      showToast('Video Link Embedded!', 'Your video link is saved inside the frame.', '🔗');
+    }
+
+    // Interactive Coquette Bow Goal Checkbox Toggle
+    function toggleGoalCheck(btn) {
+      const isAchieved = btn.getAttribute('data-achieved') === 'true';
+      if (!isAchieved) {
+        btn.setAttribute('data-achieved', 'true');
+        btn.innerHTML = '💖 Achieved!';
+        btn.classList.remove('bg-coquette-cream', 'text-coquette-berry');
+        btn.classList.add('bg-coquette-berry', 'text-white');
+      } else {
+        btn.setAttribute('data-achieved', 'false');
+        btn.innerHTML = '🎀 Dreaming';
+        btn.classList.remove('bg-coquette-berry', 'text-white');
+        btn.classList.add('bg-coquette-cream', 'text-coquette-berry');
+      }
+    }
+
+    // Lightbox Viewer Functions
+    function openLightboxFromCard(event, btn) {
+      event.stopPropagation();
+      const slot = btn.closest('.media-slot');
+      const img = slot.querySelector('.slot-img');
+      if (img && img.src) openLightboxImage(img, slot);
+    }
+
+    function openLightboxImage(img, slot) {
+      const card = slot.closest('article');
+      const title = card.querySelector('p.font-serif')?.textContent.trim() || "Michaela's Memory";
+      const caption = card.querySelector('p.text-xs')?.textContent.trim() || "";
 
       document.getElementById('lightbox-img').src = img.src;
       document.getElementById('lightbox-title').textContent = title;
@@ -965,57 +1582,112 @@
     function closeLightbox() {
       document.getElementById('lightbox-modal').classList.add('hidden');
     }
-
-    // Close Lightbox on Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeVideoLinkModal();
+      }
     });
 
-    // Interactive Media Uploader (Lets Michaela preview local photos/videos immediately in browser)
-    function handleMediaUpload(event, galleryId) {
-      const files = event.target.files;
-      const gallery = document.getElementById(galleryId);
-      if (!files || !gallery) return;
+    // =====================================================================
+    // SAVE & DOWNLOAD FINISHED index.html FOR GITHUB PAGES
+    // =====================================================================
+    function downloadFinishedHTML() {
+      // Clone the entire document so we can clean up editor-only UI without disrupting your current session
+      const clone = document.documentElement.cloneNode(true);
 
-      Array.from(files).forEach(file => {
-        const fileURL = URL.createObjectURL(file);
-        const isVideo = file.type.startsWith('video/');
-        const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
+      // 1. Remove the floating Builder Bar & Toast/Video Modals from the exported public file
+      const toolbar = clone.querySelector('#live-editor-toolbar');
+      if (toolbar) toolbar.remove();
 
-        const article = document.createElement('article');
-        article.className = 'polaroid-frame flex flex-col';
+      const toast = clone.querySelector('#toast-box');
+      if (toast) toast.remove();
 
-        if (isVideo) {
-          article.innerHTML = `
-            <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush flex items-center justify-center">
-              <video controls src="${fileURL}" class="w-full h-full object-cover"></video>
-            </div>
-            <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-              <p class="font-serif font-semibold text-coquette-deep text-base">${cleanName} 🎬</p>
-              <p class="text-xs text-coquette-berry mt-1">Previewing local video (Upload to GitHub to save permanently)</p>
-            </div>
-            `;
-        } else {
-          article.innerHTML = `
-            <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-coquette-blush group cursor-pointer" onclick="openLightbox(this)">
-              <img src="${fileURL}" alt="${cleanName}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-              <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-coquette-berry shadow-sm">🔍 View</span>
-            </div>
-            <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between">
-              <p class="font-serif font-semibold text-coquette-deep text-base">${cleanName} 🎀</p>
-              <p class="text-xs text-coquette-berry mt-1">Previewing local photo (Upload to GitHub to save permanently)</p>
-            </div>
-          `;
-        }
+      const vidModal = clone.querySelector('#video-link-modal');
+      if (vidModal) vidModal.remove();
 
-        gallery.appendChild(article);
+      // 2. Adjust sticky header top offset to top-0 since Builder Bar is removed
+      const header = clone.querySelector('header');
+      if (header) {
+        header.classList.remove('top-[46px]', 'sm:top-[48px]');
+        header.classList.add('top-0');
+      }
+
+      // 3. Switch body into clean public Preview Mode and remove contenteditable attributes
+      const cloneBody = clone.querySelector('body');
+      cloneBody.classList.remove('editor-active');
+      clone.querySelectorAll('[contenteditable]').forEach(el => {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('data-editable-preserved');
       });
 
-      // Reset file input so the same file can be re-selected if needed
-      event.target.value = '';
+      // 4. Clean up edit-only badges & file inputs; keep filled photos/videos intact
+      clone.querySelectorAll('.edit-only-badge, input[type="file"]').forEach(el => el.remove());
+
+      // For any filled image slots, show the View lightbox button and remove dashed borders
+      let hasLargeVideoWarning = false;
+      clone.querySelectorAll('.media-slot').forEach(slot => {
+        const img = slot.querySelector('.slot-img');
+        const video = slot.querySelector('.slot-video');
+        const iframe = slot.querySelector('.slot-iframe');
+        const placeholder = slot.querySelector('.slot-placeholder');
+        const viewBtn = slot.querySelector('.preview-only-badge');
+
+        if (img && !img.classList.contains('hidden') && img.getAttribute('src')) {
+          if (placeholder) placeholder.remove();
+          if (viewBtn) viewBtn.classList.remove('hidden');
+          slot.classList.remove('border-2', 'border-dashed');
+          slot.setAttribute('onclick', 'openLightboxImage(this.querySelector(".slot-img"), this)');
+        } else if (video && !video.classList.contains('hidden')) {
+          if (placeholder) placeholder.remove();
+          slot.classList.remove('border-2', 'border-dashed');
+          const largeFileName = video.getAttribute('data-large-local-video');
+          if (largeFileName) {
+            hasLargeVideoWarning = true;
+            video.setAttribute('src', 'videos/' + largeFileName);
+            video.removeAttribute('data-large-local-video');
+          }
+        } else if (iframe && !iframe.classList.contains('hidden') && iframe.getAttribute('src')) {
+          if (placeholder) placeholder.remove();
+          slot.classList.remove('border-2', 'border-dashed');
+        } else {
+          // Unfilled slot: make placeholder clean for visitors
+          slot.removeAttribute('onclick');
+          slot.classList.remove('cursor-pointer');
+        }
+      });
+
+      // 5. Serialize to standalone HTML and trigger download of index.html
+      const finalHTML = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (hasLargeVideoWarning) {
+        showToast(
+          'index.html Downloaded! (Note on Large Video)',
+          'A video over 15 MB was linked as "videos/filename". Upload that video into a "videos" folder in GitHub (if under 25 MB) or use a YouTube/Drive link!',
+          '💾',
+          9000
+        );
+      } else {
+        showToast(
+          'index.html Saved & Downloaded!',
+          'Upload this downloaded index.html file to your GitHub repository (replacing the old one) to publish your photos and edits live!',
+          '💾',
+          7000
+        );
+      }
     }
   </script>
 </body>
 </html>
 ```
-         
+        
